@@ -1,0 +1,15 @@
+[project]
+name = "parikhbot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Tau", email = "transhumanist_atom_understander@proton.me" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "rtableau",
+]
+
+[tool.uv.sources]
+rtableau = { git = "https://github.com/transhumanist-atom-understander/wrap-provability" }
