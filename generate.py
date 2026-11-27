@@ -67,6 +67,20 @@ So it's a consequence of consistency of $\mathrm{{PA}}+1$, which is $\lnot \Box 
 
 {decision(d, '(⊡(X ↔ □□Y≺□X) ∧ ⊡¬Y) → □(¬□□⊥ → ¬X)')}
 
+## Parikhian FairBot with only one box
+
+This looks like it works when you try against CooperateBot:
+
+{decision(d, '(⊡(X ↔ □Y ≺ □X) ∧ ⊡Y) → □X')}
+
+and DefectBot, where it only needs $\mathrm{{PA}}+1$:
+
+{decision(d, '(⊡(X ↔ □Y ≺ □X) ∧ ⊡¬Y) → □(¬□⊥ → ¬X)')}
+
+But it defects on itself:
+
+{decision(d, '(⊡(X ↔ □Y ≺ □X) ∧ ⊡(Y ↔ □X ≺ □Y)) → □(¬□□⊥ → ¬X)')}
+
 ## Fixed points
 
 Not talking about prisoner's dilemma bots here, just backing up what I wrote about sentences that assert their own provability.

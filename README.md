@@ -51,6 +51,20 @@ So it's a consequence of consistency of $\mathrm{PA}+1$, which is $\lnot \Box \B
 
 $$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box \Box Y \prec \Box X)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box X))) \land (\lnot Y \land \Box \lnot Y)) \to \Box (\lnot \Box \Box \bot \to \lnot X)$$
 
+## Parikhian FairBot with only one box
+
+This looks like it works when you try against CooperateBot:
+
+$$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box Y \prec \Box X)) \land \Box (X \leftrightarrow (\Box Y \prec \Box X))) \land (Y \land \Box Y)) \to \Box X$$
+
+and DefectBot, where it only needs $\mathrm{PA}+1$:
+
+$$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box Y \prec \Box X)) \land \Box (X \leftrightarrow (\Box Y \prec \Box X))) \land (\lnot Y \land \Box \lnot Y)) \to \Box (\lnot \Box \bot \to \lnot X)$$
+
+But it defects on itself:
+
+$$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box Y \prec \Box X)) \land \Box (X \leftrightarrow (\Box Y \prec \Box X))) \land ((Y \leftrightarrow (\Box X \prec \Box Y)) \land \Box (Y \leftrightarrow (\Box X \prec \Box Y)))) \to \Box (\lnot \Box \Box \bot \to \lnot X)$$
+
 ## Fixed points
 
 Not talking about prisoner's dilemma bots here, just backing up what I wrote about sentences that assert their own provability.
