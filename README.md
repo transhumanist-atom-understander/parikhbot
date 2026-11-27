@@ -61,12 +61,12 @@ $$\mathrm{GL} \vdash ((H \leftrightarrow \Box H) \land \Box (H \leftrightarrow \
 
 ### My naive attempt at a Henkin-like sentence
 
-$$\mathrm{R}^- \nvdash ((\ensuremath{\eta} \leftrightarrow (\Box \ensuremath{\eta} \prec \Box \lnot \ensuremath{\eta})) \land \Box (\ensuremath{\eta} \leftrightarrow (\Box \ensuremath{\eta} \prec \Box \lnot \ensuremath{\eta}))) \to \Box \ensuremath{\eta}$$
+$$\mathrm{R}^- \nvdash ((\eta \leftrightarrow (\Box \eta \prec \Box \lnot \eta)) \land \Box (\eta \leftrightarrow (\Box \eta \prec \Box \lnot \eta))) \to \Box \eta$$
 
 That's a non-theorem of $\mathrm{R}^-$. 
 You can't really use a $\mathrm{R}^-$ decider to show non-theoremhood in $\mathrm{R}$, because what if $\mathrm{R}^-$ proves $\Box^n \eta$ for some high $n$ you haven't checked?
 
 ### The Parikh sentence
 
-$$\mathrm{R}^- \vdash ((\ensuremath{\Pi} \leftrightarrow (\Box \Box \ensuremath{\Pi} \prec \Box \ensuremath{\Pi})) \land \Box (\ensuremath{\Pi} \leftrightarrow (\Box \Box \ensuremath{\Pi} \prec \Box \ensuremath{\Pi}))) \to \Box \ensuremath{\Pi}$$
+$$\mathrm{R}^- \vdash ((\Pi \leftrightarrow (\Box \Box \Pi \prec \Box \Pi)) \land \Box (\Pi \leftrightarrow (\Box \Box \Pi \prec \Box \Pi))) \to \Box \Pi$$
 
