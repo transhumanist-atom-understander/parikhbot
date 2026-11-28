@@ -18,12 +18,12 @@ I had high hopes that this variant would fix everything else I didn't like about
 But when I explained the idea to [Vivek Hebbar](https://www.lesswrong.com/users/vivek-1), he was pessimistic.
 His intuition was that I would just end up reproducing the same bots.
 
-Now I have my first bit of progress to report, but it supports the pessimistic perspective.
+I'm writing to report a dead end that looked promising at first but supported the pessimistic perspective.
 I made something just like FairBot from the original tournament, but in the language of simultaneous search.
 
 It's not just that it behaves like FairBot in matches.
-It also has precisely the property of modal agents I wanted to avoid:a proof search either finds the "I should cooperate" statement or runs forever.
-I still don't have a bot where simultaneous proof search works like I want, finding the "I should cooperate" statement to cooperate and the "I should defect" statement to defect, terminating in either caes.
+It also has precisely the property of modal agents I wanted to avoid: a proof search either finds the "I should cooperate" statement or runs forever.
+I still don't have a bot where simultaneous proof search works like I want, finding the "I should cooperate" statement to cooperate and the "I should defect" statement to defect, terminating in either case.
 
 Even if this is not what I'm looking for, at least I had the tools to characterize it.
 I used [an extension of provability logic that talks about orderings of proofs](https://doi.org/10.1016/0003-4843(79)90017-2), which is what I need to answer what's proved first in a simultaneous search.
@@ -58,8 +58,6 @@ In that notation:
 
 $$X \leftrightarrow \Box\Box Y \prec \Box X$$
 
-You need both boxes in front of $Y$; when I tried without it, I don't get cooperation.
-
 ## The defection condition never triggers
 
 If I prove I cooperate, I immediately defect?
@@ -69,6 +67,16 @@ I never understood that.
 But that never happens.
 It would require an inconsistency in $\mathrm{PA}$.
 That's why this is really just like FairBot: a search either finds "I should cooperate" or runs forever.
+
+## Variants that don't work
+
+I can't just replace $\Box\Box Y$ with $\Box Y$, or it doesn't cooperate with itself.
+
+And I thought, if we never find $\Box X$ first in the search, can I just replace it with $\Box \bot$?
+No, then I don't get defection against DefectBot, at least not with a single consistency assumption.
+
+So the strange form really is necessary.
+More naive translations of FairBot to the language of simultaneous proof search don't work.
 
 ## Where this came from
 

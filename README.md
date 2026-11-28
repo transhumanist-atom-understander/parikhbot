@@ -78,22 +78,19 @@ But it defects on itself:
 
 $$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box Y \prec \Box X)) \land \Box (X \leftrightarrow (\Box Y \prec \Box X))) \land ((Y \leftrightarrow (\Box X \prec \Box Y)) \land \Box (Y \leftrightarrow (\Box X \prec \Box Y)))) \to \Box (\lnot \Box \Box \bot \to \lnot X)$$
 
-## Fixed points
+## A trivial translation of FairBot
 
-Not talking about prisoner's dilemma bots here, just backing up what I wrote about sentences that assert their own provability.
+$$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box Y \prec \Box \bot))) \land (Y \land \Box Y)) \to \Box X$$
 
-### The Henkin sentence
+$$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box Y \prec \Box \bot))) \land (\lnot Y \land \Box \lnot Y)) \to \Box (\lnot \Box \bot \to \lnot X)$$
 
-$$\mathrm{GL} \vdash ((H \leftrightarrow \Box H) \land \Box (H \leftrightarrow \Box H)) \to H$$
+$$\mathrm{R}^- \nvdash (((X \leftrightarrow (\Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box Y \prec \Box \bot))) \land ((Y \leftrightarrow (\Box X \prec \Box \bot)) \land \Box (Y \leftrightarrow (\Box X \prec \Box \bot)))) \to \Box X$$
 
-### My naive attempt at a Henkin-like sentence
+With two boxes:
 
-$$\mathrm{R}^- \nvdash ((\eta \leftrightarrow (\Box \eta \prec \Box \lnot \eta)) \land \Box (\eta \leftrightarrow (\Box \eta \prec \Box \lnot \eta))) \to \Box \eta$$
+$$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box \bot))) \land (Y \land \Box Y)) \to \Box X$$
 
-That's a non-theorem of $\mathrm{R}^-$. 
-You can't really use a $\mathrm{R}^-$ decider to show non-theoremhood in $\mathrm{R}$, because what if $\mathrm{R}^-$ proves $\Box^n \eta$ for some high $n$ you haven't checked?
+$$\mathrm{R}^- \nvdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box \bot))) \land (\lnot Y \land \Box \lnot Y)) \to \Box (\lnot \Box \bot \to \lnot X)$$
 
-### The Parikh sentence
-
-$$\mathrm{R}^- \vdash ((\Pi \leftrightarrow (\Box \Box \Pi \prec \Box \Pi)) \land \Box (\Pi \leftrightarrow (\Box \Box \Pi \prec \Box \Pi))) \to \Box \Pi$$
+$$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box \bot))) \land ((Y \leftrightarrow (\Box X \prec \Box \bot)) \land \Box (Y \leftrightarrow (\Box X \prec \Box \bot)))) \to \Box X$$
 

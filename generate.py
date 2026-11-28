@@ -94,22 +94,19 @@ But it defects on itself:
 
 {decision(d, '(⊡(X ↔ □Y ≺ □X) ∧ ⊡(Y ↔ □X ≺ □Y)) → □(¬□□⊥ → ¬X)')}
 
-## Fixed points
+## A trivial translation of FairBot
 
-Not talking about prisoner's dilemma bots here, just backing up what I wrote about sentences that assert their own provability.
+{decision(d, '(⊡(X ↔ □Y≺□⊥) ∧ ⊡Y) → □X')}
 
-### The Henkin sentence
+{decision(d, '(⊡(X ↔ □Y≺□⊥) ∧ ⊡¬Y) → □(¬□⊥ → ¬X)')}
 
-{decision(d, '⊡(H ↔ □H) → H')}
+{decision(d, '(⊡(X ↔ □Y≺□⊥) ∧ ⊡(Y ↔ □X≺□⊥)) → □X')}
 
-### My naive attempt at a Henkin-like sentence
+With two boxes:
 
-{decision(d, '⊡(η ↔ □η≺□¬η) → □η')}
+{decision(d, '(⊡(X ↔ □□Y≺□⊥) ∧ ⊡Y) → □X')}
 
-That's a non-theorem of $\mathrm{{R}}^-$. 
-You can't really use a $\mathrm{{R}}^-$ decider to show non-theoremhood in $\mathrm{{R}}$, because what if $\mathrm{{R}}^-$ proves $\Box^n \eta$ for some high $n$ you haven't checked?
+{decision(d, '(⊡(X ↔ □□Y≺□⊥) ∧ ⊡¬Y) → □(¬□⊥ → ¬X)')}
 
-### The Parikh sentence
-
-{decision(d, '⊡(Π ↔ □□Π≺□Π) → □Π')}
+{decision(d, '(⊡(X ↔ □□Y≺□⊥) ∧ ⊡(Y ↔ □X≺□⊥)) → □X')}
 ''')
