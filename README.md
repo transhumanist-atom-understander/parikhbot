@@ -96,3 +96,22 @@ $$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land 
 
 $$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box \bot))) \land ((Y \leftrightarrow (\Box \Box X \prec \Box \bot)) \land \Box (Y \leftrightarrow (\Box \Box X \prec \Box \bot)))) \to \Box X$$
 
+## Fixed points
+
+Not talking about prisoner's dilemma bots here, just backing up what I wrote about sentences that assert their own provability.
+
+### The Henkin sentence
+
+$$\mathrm{GL} \vdash ((H \leftrightarrow \Box H) \land \Box (H \leftrightarrow \Box H)) \to H$$
+
+### My naive attempt at a Henkin-like sentence
+
+$$\mathrm{R}^- \nvdash ((\eta \leftrightarrow (\Box \eta \prec \Box \lnot \eta)) \land \Box (\eta \leftrightarrow (\Box \eta \prec \Box \lnot \eta))) \to \Box \eta$$
+
+That's a non-theorem of $\mathrm{R}^-$. 
+You can't really use a $\mathrm{R}^-$ decider to show non-theoremhood in $\mathrm{R}$, because what if $\mathrm{R}^-$ proves $\Box^n \eta$ for some high $n$ you haven't checked?
+
+### The Parikh sentence
+
+$$\mathrm{R}^- \vdash ((\Pi \leftrightarrow (\Box \Box \Pi \prec \Box \Pi)) \land \Box (\Pi \leftrightarrow (\Box \Box \Pi \prec \Box \Pi))) \to \Box \Pi$$
+
