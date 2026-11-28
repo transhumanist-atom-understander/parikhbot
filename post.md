@@ -83,7 +83,7 @@ This sentence asserts its proof comes before the proof of its negation.
 You can also write a tricky sentence that asserts that its negation comes first; that's [Rosser's trick](https://en.wikipedia.org/wiki/Rosser%27s_trick).
 But this is the friendly version, just like the Henkin sentence is the friendly version of the Gödel sentence.
 
-Unlike the Henkin sentence, though, $\eta$ is not provable.
+But unlike the Henkin sentence, $\eta$ is not provable.
 At least, I don't think so.
 My decider is for a weakened logic, so I'm sure when something's a theorem, but not quite sure when it's not.
 
