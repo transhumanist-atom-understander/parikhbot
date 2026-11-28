@@ -77,7 +77,7 @@ So by that new criterion, the Parikhian FairBot never defects, just cooperates o
 
 I can't just replace $\Box\Box Y$ with $\Box Y$, or it doesn't cooperate with itself.
 
-And I thought, if we never find $\Box X$ first in the search, can I just replace it with $\Box \bot$?
+And I thought, if we never find $X$ first in the search, can I just replace $\Box X$ with $\Box \bot$?
 The answer is yes, without a change in behavior.
 
 ## Where this came from
