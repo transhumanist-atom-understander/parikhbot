@@ -73,7 +73,7 @@ The original paper on modal agents interprets this as defection.
 But in my simultaneous proof search setting, I wanted defection to mean proving the "I should defect" sentence.
 So by that new criterion, the Parikhian FairBot never defects, just cooperates or loops.
 
-## Variants
+## Simpler variants
 
 I can't just replace $\Box\Box Y$ with $\Box Y$, or it doesn't cooperate with itself.
 
@@ -92,3 +92,6 @@ Just like the Henkin sentence $H \leftrightarrow \Box H$, a provable fixed point
 By "provable fixed point" I just mean it's a fixed point of $f(x) = \Box x$, and you can prove it.
 
 Cooperation of FairBot against an identical copy is a Henkin sentence, so this seemed like a natural place to start for a FairBot in simultaneous proof search.
+
+Actually, what really seemed natural was to start with the fixed point $\eta \leftrightarrow \Box \eta \prec \Box \lnot \eta$, but that doesn't seem to be provable.
+(I'm sure of theorems but not nontheorems, because my decider is for a weakened logic.)
