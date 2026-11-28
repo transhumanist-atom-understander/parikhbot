@@ -85,7 +85,7 @@ The answer is yes, without a change in behavior.
 ## Where this came from
 
 I took the form for this FairBot straight from [a paper called "Provable Fixed Points", by de Jongh and Montagna](https://doi.org/10.1002/malq.19880340307).
-They discuss "Parikh's trick", involving a sentence I call $\Pi$, such that
+They discuss "Parikh's trick", involving a sentence I call $\Pi$:
 
 $$\Pi \leftrightarrow \Box \Box \Pi \prec \Box \Pi$$
 
