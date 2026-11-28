@@ -19,12 +19,14 @@ But when I explained the idea to [Vivek Hebbar](https://www.lesswrong.com/users/
 His intuition was that I would just end up reproducing the same bots.
 
 Now I have my first bit of progress to report, but it supports the pessimistic perspective.
-It's based on simultaneous search, but behaviorally it's just like FairBot from the original tournament.
+I made something just like FairBot from the original tournament, but in the language of simultaneous search.
 
-Although a new FairBot is not so exciting, I hope we can learn something from its strange form.
-More obvious forms don't work, but I can't fully make sense of it.
+It's not just that it behaves like FairBot in matches.
+It also has precisely the property of modal agents I wanted to avoid:a proof search either finds the "I should cooperate" statement or runs forever.
+I still don't have a bot where simultaneous proof search works like I want, finding the "I should cooperate" statement to cooperate and the "I should defect" statement to defect, terminating in either caes.
 
-I characterized it using [an extension of provability logic that talks about orderings of proofs](https://doi.org/10.1016/0003-4843(79)90017-2), which is what I need to answer what's proved first in a simultaneous search.
+Even if this is not what I'm looking for, at least I had the tools to characterize it.
+I used [an extension of provability logic that talks about orderings of proofs](https://doi.org/10.1016/0003-4843(79)90017-2), which is what I need to answer what's proved first in a simultaneous search.
 All the results were found by playing around with [a vibecoded decider for this logic](https://github.com/transhumanist-atom-understander/decide-provability).
 You can see the sentences decided in [the git repo for this post](https://github.com/transhumanist-atom-understander/parikhbot).
 
@@ -56,45 +58,27 @@ In that notation:
 
 $$X \leftrightarrow \Box\Box Y \prec \Box X$$
 
-## What's weird about the new FairBot
+You need both boxes in front of $Y$; when I tried without it, I don't get cooperation.
+
+## The defection condition never triggers
 
 If I prove I cooperate, I immediately defect?
 Weird, but familiar... is that just [the chicken rule](https://www.lesswrong.com/posts/Bj244uWzDBXvE2N2S/a-model-of-udt-with-a-halting-oracle)?
 I never understood that.
 
-Also weird: why two boxes?
-I tried it with only one box, and I didn't get self-cooperation.
-I have no more insight into it than that.
+But that never happens.
+It would require an inconsistency in $\mathrm{PA}$.
+That's why this is really just like FairBot: a search either finds "I should cooperate" or runs forever.
 
 ## Where this came from
 
-When the original FairBot plays against an exact copy of itself, we end up with the sentence "FairBot cooperates with itself, iff there's a proof that FairBot cooperates with itself".
-Such a sentence asserting its own provability is sometimes called a Henkin sentence:
-
-$$H \leftrightarrow \Box H$$
-
-Whereas the Gödel sentence asserts its own unprovability, the Henkin sentence asserts its own provability.
-It is in fact provable.
-
-I thought the natural translation of that to simultaneous proof search would be:
-
-$$\eta \leftrightarrow \Box \eta \prec \Box \lnot \eta$$
-
-This sentence asserts its proof comes before the proof of its negation.
-You can also write a tricky sentence that asserts that its negation comes first; that's [Rosser's trick](https://en.wikipedia.org/wiki/Rosser%27s_trick).
-But this is the friendly version, just like the Henkin sentence is the friendly version of the Gödel sentence.
-
-But unlike the Henkin sentence, $\eta$ is not provable.
-At least, I don't think so.
-My decider is for a weakened logic, so I'm sure when something's a theorem, but not quite sure when it's not.
-
-I got the form of the Parikhian FairBot from [a paper called "Provable Fixed Points", by de Jongh and Montagna](https://doi.org/10.1002/malq.19880340307).
-The Henkin sentence is a provable fixed point, meaning: $H$ is the fixed point of $f(x)=\Box x$, and you can prove $H$.
-De Jongh and Montagna start with an example of a provable fixed point in the proof comparison logic:
+I took the form for this FairBot straight from [a paper called "Provable Fixed Points", by de Jongh and Montagna](https://doi.org/10.1002/malq.19880340307).
+They discuss "Parikh's trick", involving a sentence I call $\Pi$, such that
 
 $$\Pi \leftrightarrow \Box \Box \Pi \prec \Box \Pi$$
 
-They refer to this as "Parikh's trick", so I've called the sentence $\Pi$, for $\Pi\text{arikh}$.
-$\Pi$ is provable.
+$\mathrm{PA}$ proves $\Pi$.
+Just like the Henkin sentence $H \leftrightarrow \Box H$, a provable fixed point in ordinary provability logic.
+By "provable fixed point" I just mean it's a fixed point of $f(x) = \Box x$, and you can prove it.
 
-It wasn't obvious how to turn this into a bot that plays another player, but I just messed around with it in the decider until I got self-cooperation.
+Cooperation of FairBot against an identical copy is a Henkin sentence, so this seemed like a natural place to start for a FairBot in simultaneous proof search.

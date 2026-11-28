@@ -51,7 +51,7 @@ Cooperation with another FairBot:
 
 {decision(d, '(⊡(X ↔ □Y) ∧ ⊡(Y ↔ □X)) → X')}
 
-## Parikh-style FairBot
+## Parikhian FairBot
 
 We want proofs in $\mathrm{{R}}$.
 The decider is for $\mathrm{{R}}^-$, which is the same as $\mathrm{{R}}$ but without the rule that $\mathrm{{R}} \vdash \Box P$ implies $\mathrm{{R}} \vdash P$.
@@ -71,6 +71,14 @@ We need $\mathrm{{PA}}+2$.
 So it's a consequence of consistency of $\mathrm{{PA}}+1$, which is $\lnot \Box \Box \bot$:
 
 {decision(d, '(⊡(X ↔ □□Y≺□X) ∧ ⊡¬Y) → □(¬□□⊥ → ¬X)')}
+
+### FairBot vs FairBot
+
+{decision(d, '(⊡(X ↔ □Y ≺ □X) ∧ ⊡(Y ↔ □X ≺ □Y)) → □X')}
+
+### Search lasts forever
+
+{decision(d, '⊡(X ↔ □□Y ≺ □X) → □(¬□⊥ → ¬(□X ≺ □□Y))')}
 
 ## Parikhian FairBot with only one box
 

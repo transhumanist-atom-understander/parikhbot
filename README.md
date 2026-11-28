@@ -35,7 +35,7 @@ Cooperation with another FairBot:
 
 $$\mathrm{GL} \vdash (((X \leftrightarrow \Box Y) \land \Box (X \leftrightarrow \Box Y)) \land ((Y \leftrightarrow \Box X) \land \Box (Y \leftrightarrow \Box X))) \to X$$
 
-## Parikh-style FairBot
+## Parikhian FairBot
 
 We want proofs in $\mathrm{R}$.
 The decider is for $\mathrm{R}^-$, which is the same as $\mathrm{R}$ but without the rule that $\mathrm{R} \vdash \Box P$ implies $\mathrm{R} \vdash P$.
@@ -55,6 +55,14 @@ We need $\mathrm{PA}+2$.
 So it's a consequence of consistency of $\mathrm{PA}+1$, which is $\lnot \Box \Box \bot$:
 
 $$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box \Box Y \prec \Box X)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box X))) \land (\lnot Y \land \Box \lnot Y)) \to \Box (\lnot \Box \Box \bot \to \lnot X)$$
+
+### FairBot vs FairBot
+
+$$\mathrm{R}^- \nvdash (((X \leftrightarrow (\Box Y \prec \Box X)) \land \Box (X \leftrightarrow (\Box Y \prec \Box X))) \land ((Y \leftrightarrow (\Box X \prec \Box Y)) \land \Box (Y \leftrightarrow (\Box X \prec \Box Y)))) \to \Box X$$
+
+### Search lasts forever
+
+$$\mathrm{R}^- \vdash ((X \leftrightarrow (\Box \Box Y \prec \Box X)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box X))) \to \Box (\lnot \Box \bot \to \lnot (\Box X \prec \Box \Box Y))$$
 
 ## Parikhian FairBot with only one box
 
