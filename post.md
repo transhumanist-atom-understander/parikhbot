@@ -19,11 +19,12 @@ But when I explained the idea to [Vivek Hebbar](https://www.lesswrong.com/users/
 His intuition was that I would just end up reproducing the same bots.
 
 Now I have my first bit of progress to report, but it supports the pessimistic perspective.
-It's just a simultaneous-search version of FairBot from the original tournament.
-It's also weird-looking and not what I expected, so I hope we can make some sense of it.
+It's based on simultaneous search, but behaviorally it's just like FairBot from the original tournament.
 
-As in the original MIRI tournament, I do not actually run proof searches, but use provability logic.
-As it turns out, there is [an extension of provability logic that talks about orderings of proofs](https://doi.org/10.1016/0003-4843(79)90017-2), which is what I need to answer what's proved first in a simultaneous search.
+Although a new FairBot is not so exciting, I hope we can learn something from its strange form.
+More obvious forms don't work, but I can't fully make sense of it.
+
+I characterized it using [an extension of provability logic that talks about orderings of proofs](https://doi.org/10.1016/0003-4843(79)90017-2), which is what I need to answer what's proved first in a simultaneous search.
 All the results were found by playing around with [a vibecoded decider for this logic](https://github.com/transhumanist-atom-understander/decide-provability).
 You can see the sentences decided in [the git repo for this post](https://github.com/transhumanist-atom-understander/parikhbot).
 
