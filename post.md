@@ -73,10 +73,11 @@ That's why this is really just like FairBot: a search either finds "I should coo
 I can't just replace $\Box\Box Y$ with $\Box Y$, or it doesn't cooperate with itself.
 
 And I thought, if we never find $\Box X$ first in the search, can I just replace it with $\Box \bot$?
-No, then I don't get defection against DefectBot, at least not with a single consistency assumption.
+I can, but then a single consistency assumption isn't enough to prove defection against DefectBot, and I need $\mathrm{PA}+2$.
+Not really a change in behavior in the matches, but not quite the same as the original FairBot, which only needed $\mathrm{PA}+1$ in this match.
 
 So the strange form really is necessary.
-More naive translations of FairBot to the language of simultaneous proof search don't work.
+Simpler translations of FairBot to the language of simultaneous proof search aren't quite FairBot.
 
 ## Where this came from
 

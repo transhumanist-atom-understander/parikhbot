@@ -108,5 +108,7 @@ With two boxes:
 
 {decision(d, '(⊡(X ↔ □□Y≺□⊥) ∧ ⊡¬Y) → □(¬□⊥ → ¬X)')}
 
+{decision(d, '(⊡(X ↔ □□Y≺□⊥) ∧ ⊡¬Y) → □(¬□□⊥ → ¬X)')}
+
 {decision(d, '(⊡(X ↔ □□Y≺□⊥) ∧ ⊡(Y ↔ □□X≺□⊥)) → □X')}
 ''')
