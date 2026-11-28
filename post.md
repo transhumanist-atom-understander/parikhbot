@@ -48,7 +48,7 @@ The Parikhian FairBot cooperates if and only if it finds a proof that there's a 
 Hard to read?
 Let's slow down.
 I'm the FairBot.
-I search through proofs of either "I should cooperate" or "I should defect".
+I search through proofs, looking for either "I should cooperate" or "I should defect".
 "I should cooperate" is not "my opponent cooperates", as in the original FairBot, but "there exists a proof my opponent cooperates".
 And I defect when I see a proof of my own cooperation!
 
