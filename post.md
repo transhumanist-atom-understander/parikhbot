@@ -27,7 +27,7 @@ As it turns out there is [an extension of provability logic that talks about ord
 All the results were found by playing around with [a vibecoded decider for this logic](https://github.com/transhumanist-atom-understander/decide-provability).
 You can see the sentences decided in [the git repo for this post](https://github.com/transhumanist-atom-understander/parikhbot).
 
-## Defining the simultaneous search Fairbot
+## Defining the simultaneous search FairBot
 
 The original FairBot's definition was: cooperate if there's a $\mathrm{PA}$ proof my opponent cooperates, defect otherwise.
 It cooperates with CooperateBot (an unconditional cooperator).
@@ -37,7 +37,7 @@ It cooperates against another FairBot.
 The simultaneous search FairBot, I'll call a Parikhian FairBot.
 I'll explain "Parikhian" later, but I call it a FairBot because it cooperates with CooperateBot, defects on DefectBot, and cooperates with another instance of itself.
 
-The Parikhian Fairbot cooperates if and only if it finds a proof that there's a proof of its opponents cooperation, before it finds a proof of its own cooperation.
+The Parikhian FairBot cooperates if and only if it finds a proof that there's a proof of its opponent's cooperation, before it finds a proof of its own cooperation.
 
 Hard to read?
 Let's slow down.
@@ -77,7 +77,7 @@ It is in fact provable.
 
 I thought the natural translation of that to simultaneous proof search would be:
 
-$$\eta \leftrightarrow \Box \eta \prec \Box \not \eta$$
+$$\eta \leftrightarrow \Box \eta \prec \Box \lnot \eta$$
 
 This sentence asserts its proof comes before the proof of its negation.
 You can also write a tricky sentence that asserts that its negation comes first; that's [Rosser's trick](https://en.wikipedia.org/wiki/Rosser%27s_trick).
@@ -91,7 +91,7 @@ I got the form of the Parikhian FairBot from [a paper called "Provable Fixed Poi
 The Henkin sentence is a provable fixed point, meaning: $H$ is the fixed point of $f(x)=\Box x$, and you can prove $H$.
 de Jongh and Montagna start with an example of a provable fixed point in the proof comparison logic:
 
-$$\Pi \leftrightarrow \Box \Box \Pi \prec \Pi$$
+$$\Pi \leftrightarrow \Box \Box \Pi \prec \Box \Pi$$
 
 They refer to this as "Parikh's trick", so I've called the sentence $\Pi$, for $\Pi\text{arikh}$.
 $\Pi$ is provable.
