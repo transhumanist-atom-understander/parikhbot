@@ -92,5 +92,7 @@ $$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land 
 
 $$\mathrm{R}^- \nvdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box \bot))) \land (\lnot Y \land \Box \lnot Y)) \to \Box (\lnot \Box \bot \to \lnot X)$$
 
+$$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box \bot))) \land (\lnot Y \land \Box \lnot Y)) \to \Box (\lnot \Box \Box \bot \to \lnot X)$$
+
 $$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box \bot))) \land ((Y \leftrightarrow (\Box \Box X \prec \Box \bot)) \land \Box (Y \leftrightarrow (\Box \Box X \prec \Box \bot)))) \to \Box X$$
 
