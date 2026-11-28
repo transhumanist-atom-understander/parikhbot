@@ -38,8 +38,8 @@ It defects against DefectBot, but needs $\mathrm{PA}+1$ to prove the nonexistenc
 It cooperates against another FairBot.
 
 The simultaneous search FairBot, I'll call a Parikhian FairBot.
-I'll explain "Parikhian" later, but I call it a FairBot because it cooperates with CooperateBot, defects on DefectBot (proved with $\mathrm{PA}+2), and cooperates with another instance of itself.
-Or, rather, it does not cooperate with DefectBot—this distinction becomes important in the simultaneous proof section, and I'll discuss it more later.
+I'll explain "Parikhian" later, but I call it a FairBot because it cooperates with CooperateBot, defects on DefectBot (proved with $\mathrm{PA}+2$), and cooperates with another instance of itself.
+Or, rather, it does not cooperate with DefectBot—this distinction becomes important in simultaneous proof search, and I'll discuss it more later.
 
 The Parikhian FairBot cooperates if and only if it finds a proof that there's a proof of its opponent's cooperation, before it finds a proof of its own cooperation.
 
@@ -69,11 +69,11 @@ But that never happens.
 It would require an inconsistency in $\mathrm{PA}$.
 That's why this is really just like FairBot: a search either finds "I should cooperate" or runs forever.
 
-In the original paper on modal agents, we interpreted this as defection.
+The original paper on modal agents interprets this as defection.
 But in my simultaneous proof search setting, I wanted defection to mean proving the "I should defect" sentence.
 So by that new criterion, the Parikhian FairBot never defects, just cooperates or loops.
 
-## Variants that don't work
+## Variants
 
 I can't just replace $\Box\Box Y$ with $\Box Y$, or it doesn't cooperate with itself.
 
