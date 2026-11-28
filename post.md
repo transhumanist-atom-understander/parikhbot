@@ -81,12 +81,12 @@ More naive translations of FairBot to the language of simultaneous proof search 
 ## Where this came from
 
 I took the form for this FairBot straight from [a paper called "Provable Fixed Points", by de Jongh and Montagna](https://doi.org/10.1002/malq.19880340307).
-They discuss "Parikh's trick", involving a sentence I call $\Pi$, such that
+They discuss "Parikh's trick", involving a sentence I call $\Pi$, for Parikh, such that
 
 $$\Pi \leftrightarrow \Box \Box \Pi \prec \Box \Pi$$
 
 $\mathrm{PA}$ proves $\Pi$.
 Just like the Henkin sentence $H \leftrightarrow \Box H$, a provable fixed point in ordinary provability logic.
-By "provable fixed point" I just mean it's a fixed point of $f(x) = \Box x$, and you can prove it.
+By "provable fixed point" I just mean it's a fixed point of a function like $f(x) = \Box x$ for $H$, or $f(x) = \Box \Box x \prec \Box x$ for $\Pi$, and you can prove it.
 
 Cooperation of FairBot against an identical copy is a Henkin sentence, so this seemed like a natural place to start for a FairBot in simultaneous proof search.

@@ -74,7 +74,7 @@ So it's a consequence of consistency of $\mathrm{{PA}}+1$, which is $\lnot \Box 
 
 ### FairBot vs FairBot
 
-{decision(d, '(⊡(X ↔ □Y ≺ □X) ∧ ⊡(Y ↔ □X ≺ □Y)) → □X')}
+{decision(d, '(⊡(X ↔ □□Y≺□X) ∧ ⊡(Y ↔ □□X≺□Y)) → □X')}
 
 ### Search lasts forever
 
@@ -108,5 +108,5 @@ With two boxes:
 
 {decision(d, '(⊡(X ↔ □□Y≺□⊥) ∧ ⊡¬Y) → □(¬□⊥ → ¬X)')}
 
-{decision(d, '(⊡(X ↔ □□Y≺□⊥) ∧ ⊡(Y ↔ □X≺□⊥)) → □X')}
+{decision(d, '(⊡(X ↔ □□Y≺□⊥) ∧ ⊡(Y ↔ □□X≺□⊥)) → □X')}
 ''')
