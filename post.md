@@ -38,7 +38,8 @@ It defects against DefectBot, but needs $\mathrm{PA}+1$ to prove the nonexistenc
 It cooperates against another FairBot.
 
 The simultaneous search FairBot, I'll call a Parikhian FairBot.
-I'll explain "Parikhian" later, but I call it a FairBot because it cooperates with CooperateBot, defects on DefectBot, and cooperates with another instance of itself.
+I'll explain "Parikhian" later, but I call it a FairBot because it cooperates with CooperateBot, defects on DefectBot (proved with $\mathrm{PA}+2), and cooperates with another instance of itself.
+Or, rather, it does not cooperate with DefectBot—this distinction becomes important in the simultaneous proof section, and I'll discuss it more later.
 
 The Parikhian FairBot cooperates if and only if it finds a proof that there's a proof of its opponent's cooperation, before it finds a proof of its own cooperation.
 
@@ -68,16 +69,16 @@ But that never happens.
 It would require an inconsistency in $\mathrm{PA}$.
 That's why this is really just like FairBot: a search either finds "I should cooperate" or runs forever.
 
+In the original paper on modal agents, we interpreted this as defection.
+But in my simultaneous proof search setting, I wanted defection to mean proving the "I should defect" sentence.
+So by that new criterion, the Parikhian FairBot never defects, just cooperates or loops.
+
 ## Variants that don't work
 
 I can't just replace $\Box\Box Y$ with $\Box Y$, or it doesn't cooperate with itself.
 
 And I thought, if we never find $\Box X$ first in the search, can I just replace it with $\Box \bot$?
-I can, but then a single consistency assumption isn't enough to prove defection against DefectBot, and I need $\mathrm{PA}+2$.
-Not really a change in behavior in the matches, but not quite the same as the original FairBot, which only needed $\mathrm{PA}+1$ in this match.
-
-So the strange form really is necessary.
-Simpler translations of FairBot to the language of simultaneous proof search aren't quite FairBot.
+The answer is yes, without a change in behavior.
 
 ## Where this came from
 

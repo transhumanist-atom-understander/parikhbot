@@ -74,7 +74,7 @@ and DefectBot, where it only needs $\mathrm{PA}+1$:
 
 $$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box Y \prec \Box X)) \land \Box (X \leftrightarrow (\Box Y \prec \Box X))) \land (\lnot Y \land \Box \lnot Y)) \to \Box (\lnot \Box \bot \to \lnot X)$$
 
-But it defects on itself:
+But it fails to cooperate with itself:
 
 $$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box Y \prec \Box X)) \land \Box (X \leftrightarrow (\Box Y \prec \Box X))) \land ((Y \leftrightarrow (\Box X \prec \Box Y)) \land \Box (Y \leftrightarrow (\Box X \prec \Box Y)))) \to \Box (\lnot \Box \Box \bot \to \lnot X)$$
 
@@ -91,6 +91,8 @@ With two boxes:
 $$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box \bot))) \land (Y \land \Box Y)) \to \Box X$$
 
 $$\mathrm{R}^- \nvdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box \bot))) \land (\lnot Y \land \Box \lnot Y)) \to \Box (\lnot \Box \bot \to \lnot X)$$
+
+$$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box \bot))) \land (\lnot Y \land \Box \lnot Y)) \to \Box (\lnot \Box \Box \bot \to \lnot X)$$
 
 $$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box \Box Y \prec \Box \bot)) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box \bot))) \land ((Y \leftrightarrow (\Box \Box X \prec \Box \bot)) \land \Box (Y \leftrightarrow (\Box \Box X \prec \Box \bot)))) \to \Box X$$
 

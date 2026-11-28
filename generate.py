@@ -90,7 +90,7 @@ and DefectBot, where it only needs $\mathrm{{PA}}+1$:
 
 {decision(d, '(⊡(X ↔ □Y ≺ □X) ∧ ⊡¬Y) → □(¬□⊥ → ¬X)')}
 
-But it defects on itself:
+But it fails to cooperate with itself:
 
 {decision(d, '(⊡(X ↔ □Y ≺ □X) ∧ ⊡(Y ↔ □X ≺ □Y)) → □(¬□□⊥ → ¬X)')}
 
