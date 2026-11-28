@@ -51,7 +51,7 @@ I search through proofs of either "I should cooperate" or "I should defect".
 And I defect when I see a proof of my own cooperation!
 
 This "proof there's a proof" gets easier when we use the modal logic notation.
-$X$ is the Parikhian FairBot cooperates, $Y$ is its opponent cooperates.
+$X$ means the Parikhian FairBot cooperates, $Y$ mean its opponent cooperates.
 $X$ iff there's a proof of $\Box Y$ before a proof of $X$.
 
 In the literature on ordering proofs, there's a notation $\Box A \prec \Box B$, meaning there's a lower-numbered proof of $A$ than $B$.
