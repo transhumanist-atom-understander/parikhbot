@@ -39,7 +39,9 @@ It cooperates against another FairBot.
 
 The simultaneous search FairBot, I'll call a Parikhian FairBot.
 I'll explain "Parikhian" later, but I call it a FairBot because it cooperates with CooperateBot, defects on DefectBot (proved with $\mathrm{PA}+2$), and cooperates with another instance of itself.
-Or, rather, it does not cooperate with DefectBot—this distinction becomes important in simultaneous proof search, and I'll discuss it more later.
+
+Or, rather, it does not cooperate with DefectBot.
+The distinction between defection and noncooperation becomes important in simultaneous proof search, and I'll discuss it more later.
 
 The Parikhian FairBot cooperates if and only if it finds a proof that there's a proof of its opponent's cooperation, before it finds a proof of its own cooperation.
 
