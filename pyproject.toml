@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Tau", email = "transhumanist_atom_understander@proton.me" }
 ]
-requires-python = ">=3.15"
+requires-python = ">=3.13"
 dependencies = [
     "rtableau",
 ]
