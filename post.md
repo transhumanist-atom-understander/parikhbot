@@ -23,7 +23,7 @@ It's also weird-looking and not what I expected, so I hope we can make some sens
 All the results were found by playing around with a vibecoded decider for [the logic of what's proved before what](https://doi.org/10.1016/0003-4843(79)90017-2).
 You can see the sentences decided in [the git repo for this post](https://github.com/transhumanist-atom-understander/parikhbot).
 
-## The original FairBot and the simultaneous search Fairbot
+## The original FairBot and the simultaneous search FairBot
 
 The original FairBot's definition was: cooperate if there's a $\mathrm{PA}$ proof my opponent cooperates, defect otherwise.
 It cooperates with CooperateBot (an unconditional cooperator).
@@ -33,7 +33,7 @@ It cooperates against another FairBot.
 The simultaneous search FairBot, I'll call a Parikhian FairBot.
 I'll explain "Parikhian" later, but it's a FairBot because it cooperates with CooperateBot, defects on DefectBot, and cooperates with another instance of itself.
 
-The Parikhian Fairbot cooperates if and only if it finds a proof that there's a proof of its opponents cooperation before it finds a proof of its own cooperation.
+The Parikhian FairBot cooperates if and only if it finds a proof that there's a proof of its opponent's cooperation before it finds a proof of its own cooperation.
 
 Breaking that down.
 Searching through proofs for either "I should cooperate" or "I should defect".
@@ -69,7 +69,7 @@ It is in fact provable.
 
 I thought the natural translation of that to simultaneous proof search would be:
 
-$$\eta \leftrightarrow \Box \eta \prec \Box \not \eta$$
+$$\eta \leftrightarrow \Box \eta \prec \Box \lnot \eta$$
 
 That is, a sentence that asserts its proof comes before the proof of its negation.
 If a sentence asserts that its negation comes first, that's [Rosser's trick](https://en.wikipedia.org/wiki/Rosser%27s_trick), but this is the friendly version, just like the Henkin sentence is the friendly version of the Gödel sentence.
@@ -81,7 +81,7 @@ I got the form of the Parikhian FairBot from [a paper called "Provable Fixed Poi
 The Henkin sentence is a provable fixed point, meaning: $H$ is the fixed point of $f(x)=\Box x$, and you can prove $H$.
 The example de Jongh and Montagna start with, though, is
 
-$$\Pi \leftrightarrow \Box \Box \Pi \prec \Pi$$
+$$\Pi \leftrightarrow \Box \Box \Pi \prec \Box \Pi$$
 
 They refer to this as "Parikh's trick", so I've called it $\Pi$ for $\Pi$arikh.
 $\Pi$ is provable.
