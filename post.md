@@ -23,7 +23,7 @@ It's just a simultaneous-search version of FairBot from the original tournament.
 It's also weird-looking and not what I expected, so I hope we can make some sense of it.
 
 As in the original MIRI tournament, I do not actually run proof searches, but use provability logic.
-As it turns out there is [an extension of provability logic that talks about orderings of proofs](https://github.com/transhumanist-atom-understander/decide-provability), which is what I need to answer what's proved first in a simultaneous search.
+As it turns out, there is [an extension of provability logic that talks about orderings of proofs](https://doi.org/10.1016/0003-4843(79)90017-2), which is what I need to answer what's proved first in a simultaneous search.
 All the results were found by playing around with [a vibecoded decider for this logic](https://github.com/transhumanist-atom-understander/decide-provability).
 You can see the sentences decided in [the git repo for this post](https://github.com/transhumanist-atom-understander/parikhbot).
 
@@ -83,13 +83,13 @@ This sentence asserts its proof comes before the proof of its negation.
 You can also write a tricky sentence that asserts that its negation comes first; that's [Rosser's trick](https://en.wikipedia.org/wiki/Rosser%27s_trick).
 But this is the friendly version, just like the Henkin sentence is the friendly version of the Gödel sentence.
 
-But unlike the Henkin sentence, $\eta$ is not provable.
+Unlike the Henkin sentence, though, $\eta$ is not provable.
 At least, I don't think so.
 My decider is for a weakened logic, so I'm sure when something's a theorem, but not quite sure when it's not.
 
 I got the form of the Parikhian FairBot from [a paper called "Provable Fixed Points", by de Jongh and Montagna](https://doi.org/10.1002/malq.19880340307).
 The Henkin sentence is a provable fixed point, meaning: $H$ is the fixed point of $f(x)=\Box x$, and you can prove $H$.
-de Jongh and Montagna start with an example of a provable fixed point in the proof comparison logic:
+De Jongh and Montagna start with an example of a provable fixed point in the proof comparison logic:
 
 $$\Pi \leftrightarrow \Box \Box \Pi \prec \Box \Pi$$
 
