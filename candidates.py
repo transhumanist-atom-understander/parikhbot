@@ -46,8 +46,14 @@ def lean(model):
 plain = Bot('plain', lambda me, opp, test: opp[0], lambda me, opp, test: opp[1])
 boxed = Bot('boxed', lambda me, opp, test: f'□{opp[0]}', lambda me, opp, test: opp[1])
 
-# The candidates: cooperate on a proof that there is a proof they cooperate with me, defect on
-# a proof that they defect against my test bot.
+# The candidate in the four letters: cooperate on a proof that there is a proof they cooperate
+# with me, defect on a proof that they defect and that this is proved before my defection is.
+FIRST = lambda me, opp, test: f'{opp[1]} ∧ (□{opp[1]} ≺ □{me[1]})'
+first = Bot('first', lambda me, opp, test: f'□{opp[0]}', FIRST)
+firstone = Bot('first, one box', lambda me, opp, test: opp[0], FIRST)
+
+# The candidates with a test bot: cooperate on a proof that there is a proof they cooperate
+# with me, defect on a proof that they defect against my test bot.
 fair = Bot('fair', lambda me, opp, test: f'□{opp[0]}', lambda me, opp, test: test[1])
 onebox = Bot('one box', lambda me, opp, test: opp[0], lambda me, opp, test: test[1])
 # The FairBot that never defects, and the Parikhian FairBot of the post.
@@ -110,36 +116,116 @@ changes nothing here. Against DefectBot it now takes $\mathrm{PA}+1$ to see what
     say(fails(boxed.defs(SELF, SELF), '□(¬□□□⊥ → D)', chain(5, ['C'], {0: [['□(□C)']]})))
 
     say(r'''
-## Why no statement about this match will do
+## Why a statement about what the opponent does won't do
 
-That chain is a countermodel for every bot of this form that finds "I should defect" against
-DefectBot, whatever its statements, as long as they are sentences of $C_1$, $D_1$, $C_2$, $D_2$.
+That chain is a countermodel for every bot of this form whose "I should defect" is a sentence of
+$\mathrm{GL}$ about its opponent alone: $C_2$ and $D_2$ are its only letters, and it has no $\prec$.
 
-Say $S_D$ follows, in $\mathrm{R}^-$, from the bot's definitions and $D_2 \land \lnot C_2$, each
-bare and boxed: that is the proof it finds against DefectBot. Take any tree of worlds, have $D$ true and $C$ false at all of them, and have the first world
-witness $\Box S_D$ before everything else. Then the bot's definitions against itself hold at every
-world, by induction from the leaves up. If they hold below a world $w$, then each world below $w$
-is a world where the opponent defects, does not cooperate, and the definitions hold from there on
-down: just what was assumed of the match with DefectBot. So $S_D$ holds at each world below $w$,
-and $\Box S_D$ holds at $w$. It holds at the first world too, then, where it was witnessed before
-$\Box S_C$, and that order persists. So $D$ holds at $w$ and $C$ doesn't, which is what the
-definitions say. Against a twin it is the same, with both twins' $\Box S_D$ witnessed first.
+If $\mathrm{PA}$ proves such an $S_D$ against DefectBot, then $S_D$ with $\bot$ for $C_2$ and $\top$
+for $D_2$ is a sentence with no letters that $\mathrm{PA}$ proves. So it is a theorem of
+$\mathrm{GL}$, and true at every world of every model. Take any tree of worlds, have $D$ true and
+$C$ false at all of them, and have the first world witness $\Box S_D$ before anything else.
+Against itself the bot's $S_D$ has $C$ and $D$ for its letters, which are $\bot$ and $\top$ at
+every world here, so it is true at every world. Then $\Box S_D$ holds at the first world, where
+it is witnessed first, and that order persists: $D$ is true at every world and $C$ at none, as
+the definitions say. Against a twin it is the same, with both twins' $\Box S_D$ witnessed first.
 
-The bot can't tell DefectBot from a copy of itself that is defecting, because all it sees of its
-opponent is what it does in this match. And finding a proof of "I should defect" makes the
-defection true, just as finding "I should cooperate" does the cooperation: both are Löbian, and
-they race. In the modal agents of the paper only cooperation was.
+Such a bot can't tell DefectBot from a copy of itself that is defecting. And finding a proof of
+"I should defect" makes the defection true, just as finding "I should cooperate" does the
+cooperation: both are Löbian now, and they race. In the modal agents of the paper only
+cooperation was.
 
-`search.py` tries every bot whose statements are among 92 small sentences of the four letters,
-and `search.txt` is what it found:
+So "I should defect" has to say more than what the opponent does: something about the bot's own
+action, or the order of proofs, or another match. The first candidate below does the first two,
+and the others the third.
+
+## A FairBot in the four letters
+
+- $S_C = \Box C_2$: there is a proof that my opponent cooperates with me. As in the Parikhian
+  FairBot.
+- $S_D = D_2 \land (\Box D_2 \prec \Box D_1)$: my opponent defects, and that is proved before my
+  own defection is.
+
+Two copies can't both find this of each other: each would need the proof of the other's
+defection to come first. Against CooperateBot it finds "I should cooperate":
 ''')
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'search.txt')) as found:
-        say('```\n' + found.read().split('\n\n')[0] + '\n```')
+    say(theorem(first.defs(ME, CB), '□C_1'))
     say(r'''
+Against DefectBot it finds "I should defect". That takes $\mathrm{PA}+1$ to see, since if
+$\mathrm{PA}$ proved $\Box\bot$ the bot might find that first, and cooperate:
+''')
+    say(fails(first.defs(ME, DB), '□D_1'))
+    say('')
+    say(theorem(first.defs(ME, DB), '□(¬□⊥ → D_1)'))
+    say(r'''
+The argument above doesn't reach this $S_D$, which has $D_1$ and a $\prec$. What it finds here,
+that the proof of DefectBot's defection comes before any proof of its own, is not a consequence
+of its definitions outright, only of those and consistency:
+''')
+    say(fails(first.defs(ME, DB), first.sd(ME, DB, None)))
+    say('')
+    say(theorem(first.defs(ME, DB), f'¬□⊥ → {first.sd(ME, DB, None)}'))
+    say('\nAgainst itself, the same sentences, it finds "I should cooperate":\n')
+    say(theorem(first.defs(SELF, SELF), '□C'))
+    say(r'''
+Against a twin, the same definitions of other sentences, the tableau is too large for a short
+timeout, and three lemmas do it. Neither twin's "I should defect" is provable, short of
+$\Box\bot$:
+''')
+    twins = first.defs(ME, OPP) + first.defs(OPP, ME)
+    never1, never2 = (f'⊡(□({first.sd(a, b, None)}) → □⊥)' for a, b in ((ME, OPP), (OPP, ME)))
+    then1, then2 = '⊡(¬□⊥ ∧ □□C_2 → C_1 ∧ □C_1)', '⊡(¬□⊥ ∧ □□C_1 → C_2 ∧ □C_2)'
+    say(theorem(of(twins, 'D_1', 'D_2'), f'{never1} ∧ {never2}'))
+    say('\nSo each cooperates, here and below, where its "I should cooperate" is provable and $\\Box\\bot$ is not:\n')
+    say(theorem(of(twins, 'C_1') + [never1], then1))
+    say('')
+    say(theorem(of(twins, 'C_2') + [never2], then2))
+    say('\nAnd from those two, in $\\mathrm{GL}$, they cooperate:\n')
+    say(theorem([then1, then2], '□(C_1 ∧ C_2)').replace(r'\mathrm{R}^-', r'\mathrm{GL}'))
+    say(r'''
+Against the Parikhian FairBot of the post, whose cooperation and defection are $X$ and $X^D$, the
+same three steps:
+''')
+    x = ('X', 'X^D')
+    post = first.defs(ME, x) + parikh.defs(x, ME)
+    never1 = f'⊡(□({first.sd(ME, x, None)}) → □⊥)'
+    then1 = '⊡(¬□⊥ ∧ □□X → C_1 ∧ □C_1)'
+    say(theorem(of(post, 'D_1', 'X', 'X^D'), never1))
+    say('')
+    say(theorem(of(post, 'C_1') + [never1], then1))
+    say('')
+    say(theorem(of(post, 'X') + [then1], '□(C_1 ∧ X)'))
+    say(r'''
+The second box is needed, as it was in the post. With $S_C = C_2$ the bot can do nothing against
+itself: in this chain it never cooperates, and it finds "I should defect" only at the last world,
+where everything is provable.
+''')
+    idle = chain(5, [[]] * 5 + [['D']], {5: [[f'□({firstone.sd(SELF, SELF, None)})']]})
+    say(lean(idle))
+    say('')
+    say(fails(firstone.defs(SELF, SELF), '□(¬□□□⊥ → C)', idle))
+    say(r'''
+What it finds is true, if $\mathrm{PA}$ is sound. If it cooperates, there is a proof that there is
+a proof that its opponent cooperates with it, so its opponent does: it is not exploited. If it
+defects, its opponent defects. And it can't find both, since its opponent doesn't do both: there
+is no race between its two statements, as there was for the straight translation.
 
+There can still be a race in its opponent. Against the straight translation, whose cooperation
+and defection are $A$ and $A^D$ and whose defection is Löbian, both of them defecting is a model,
+the first world witnessing $\Box A^D$ and then $\Box D_1$:
+''')
+    a = ('A', 'A^D')
+    straight = first.defs(ME, a) + plain.defs(a, ME)
+    apart = chain(5, ['D_1', 'A^D'], {0: [['□(A^D)'], ['□(D_1)']]})
+    say(lean(apart))
+    say('')
+    say(fails(straight, '□(¬□□□⊥ → C_1)', apart))
+    say('\nAnd so is both cooperating:\n')
+    say(fails(straight, '□(¬□□□⊥ → D_1)', chain(5, ['C_1', 'A'], {0: [['□(□A)'], ['□(C_1)']]})))
+    say(r'''
 ## A test bot
 
-So "I should defect" has to be about something else than this match. The modal agents paper has
+The other way out is for "I should defect" to be about another match. The modal agents paper has
 PrudentBot ask what its opponent does against DefectBot; this asks what it does against
 CooperateBot.
 
@@ -276,4 +362,16 @@ what the test bot does against it:
     say(theorem(of(other, 'W', 'W^D', 'V'), '□¬W^D'))
     say('')
     say(theorem(of(other, 'C_1', 'X') + ['□¬W^D'], '□(C_1 ∧ X)'))
+    say(r'''
+## The search
+
+`search.py` tries small bots in the four letters: "I should cooperate" is one of five statements
+about the opponent, and "I should defect" any of 104 small sentences. It asks for the matches
+against CooperateBot, DefectBot and the bot itself, each with a timeout of two seconds, and not
+for the match against a twin. In its output `{Cm}` and `{Dm}` are the bot's own letters and
+`{Co}` and `{Do}` its opponent's, and a theorem at $(k, n)$ is the outcome as
+$\Box^k(\lnot\Box^n\bot \to \ldots)$. `search.txt` is what it found, and starts:
+''')
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'search.txt')) as found:
+        say('```\n' + found.read().split('\n\nPass against CooperateBot')[0] + '\n```')
     print('\n'.join(out))

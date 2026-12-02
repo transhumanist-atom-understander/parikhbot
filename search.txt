@@ -1,0 +1,108 @@
+104 statements, 515 bots, with S_C one of: {Co}, □{Co}, □□{Co}, ¬{Do}, □¬{Do}
+CB: 345 pass, 170 fail (165 by a countermodel), 0 not decided in time
+DB: 77 pass, 407 fail (152 by a countermodel), 31 not decided in time
+self: 148 pass, 253 fail (232 by a countermodel), 114 not decided in time
+pass all three: 6; not seen to fail any: 11
+pass against CooperateBot and DefectBot: 69
+  of those, everyone defecting is a model of the match against itself: 59
+  and of the match against a twin: 59
+  and everyone cooperating a model of the match against itself: 69
+pass against DefectBot: 77; everyone defecting is a model of the match against itself: 67, against a twin: 67
+
+Pass all three (S_C | S_D), with the (k, n) each is a theorem at:
+  □{Co}  |  □{Do} ≺ □{Dm}   CB (1, 1), DB (1, 1), self (1, 0)
+  □{Co}  |  {Do} ∧ (□{Do} ≺ □{Dm})   CB (1, 0), DB (1, 1), self (1, 0)
+  □□{Co}  |  □{Do} ≺ □{Dm}   CB (1, 1), DB (1, 2), self (1, 0)
+  □□{Co}  |  {Do} ∧ (□{Do} ≺ □{Dm})   CB (1, 0), DB (1, 2), self (1, 0)
+  □¬{Do}  |  □{Do} ≺ □{Dm}   CB (1, 1), DB (1, 1), self (1, 0)
+  □¬{Do}  |  {Do} ∧ (□{Do} ≺ □{Dm})   CB (1, 0), DB (1, 1), self (1, 0)
+
+Pass against CooperateBot and DefectBot (S_C | S_D):
+  {Co}  |  {Do}
+  {Co}  |  ¬{Co}
+  {Co}  |  □{Do}
+  {Co}  |  □¬{Co}
+  {Co}  |  □□{Do}
+  {Co}  |  □{Do} ≺ □{Cm}
+  {Co}  |  □{Do} ≺ □{Dm}
+  {Co}  |  □{Do} ≺ □{Co}
+  {Co}  |  {Do} ∧ ¬{Co}
+  {Co}  |  {Do} ∧ □{Dm}
+  {Co}  |  ¬{Co} ∧ □{Dm}
+  {Co}  |  ¬{Co} ∧ □{Do}
+  {Co}  |  □{Dm} ∧ □{Do}
+  {Co}  |  {Do} ∧ (□{Do} ≺ □{Cm})
+  {Co}  |  {Do} ∧ (□{Do} ≺ □{Dm})
+  {Co}  |  {Do} ∧ (□{Do} ≺ □{Co})
+  □{Co}  |  {Do}
+  □{Co}  |  ¬{Co}
+  □{Co}  |  □{Do}
+  □{Co}  |  □¬{Co}
+  □{Co}  |  □□{Do}
+  □{Co}  |  □{Do} ≺ □{Cm}
+  □{Co}  |  □{Do} ≺ □{Dm}
+  □{Co}  |  □{Do} ≺ □{Co}
+  □{Co}  |  {Do} ∧ ¬{Co}
+  □{Co}  |  ¬{Co} ∧ □{Do}
+  □{Co}  |  {Do} ∧ (□{Do} ≺ □{Cm})
+  □{Co}  |  {Do} ∧ (□{Do} ≺ □{Dm})
+  □{Co}  |  {Do} ∧ (□{Do} ≺ □{Co})
+  □□{Co}  |  {Do}
+  □□{Co}  |  ¬{Co}
+  □□{Co}  |  □{Do}
+  □□{Co}  |  □¬{Co}
+  □□{Co}  |  □□{Do}
+  □□{Co}  |  □{Do} ≺ □{Cm}
+  □□{Co}  |  □{Do} ≺ □{Dm}
+  □□{Co}  |  □{Do} ≺ □{Co}
+  □□{Co}  |  {Do} ∧ ¬{Co}
+  □□{Co}  |  ¬{Co} ∧ □{Do}
+  □□{Co}  |  {Do} ∧ (□{Do} ≺ □{Cm})
+  □□{Co}  |  {Do} ∧ (□{Do} ≺ □{Dm})
+  □□{Co}  |  {Do} ∧ (□{Do} ≺ □{Co})
+  ¬{Do}  |  {Do}
+  ¬{Do}  |  ¬{Co}
+  ¬{Do}  |  □{Do}
+  ¬{Do}  |  □¬{Co}
+  ¬{Do}  |  □□{Do}
+  ¬{Do}  |  □{Do} ≺ □{Cm}
+  ¬{Do}  |  □{Do} ≺ □{Dm}
+  ¬{Do}  |  □{Do} ≺ □{Co}
+  ¬{Do}  |  {Do} ∧ ¬{Co}
+  ¬{Do}  |  {Do} ∧ □{Dm}
+  ¬{Do}  |  ¬{Co} ∧ □{Dm}
+  ¬{Do}  |  ¬{Co} ∧ □{Do}
+  ¬{Do}  |  □{Dm} ∧ □{Do}
+  ¬{Do}  |  {Do} ∧ (□{Do} ≺ □{Cm})
+  ¬{Do}  |  {Do} ∧ (□{Do} ≺ □{Dm})
+  ¬{Do}  |  {Do} ∧ (□{Do} ≺ □{Co})
+  □¬{Do}  |  {Do}
+  □¬{Do}  |  ¬{Co}
+  □¬{Do}  |  □{Do}
+  □¬{Do}  |  □¬{Co}
+  □¬{Do}  |  □□{Do}
+  □¬{Do}  |  □{Do} ≺ □{Dm}
+  □¬{Do}  |  □{Do} ≺ □{Co}
+  □¬{Do}  |  {Do} ∧ ¬{Co}
+  □¬{Do}  |  ¬{Co} ∧ □{Do}
+  □¬{Do}  |  {Do} ∧ (□{Do} ≺ □{Dm})
+  □¬{Do}  |  {Do} ∧ (□{Do} ≺ □{Co})
+
+Pass against DefectBot, and everyone defecting is not a model against itself or a twin:
+  {Co}  |  □{Do} ≺ □{Dm}   (False, False)
+  {Co}  |  {Do} ∧ (□{Do} ≺ □{Dm})   (False, False)
+  □{Co}  |  □{Do} ≺ □{Dm}   (False, False)
+  □{Co}  |  {Do} ∧ (□{Do} ≺ □{Dm})   (False, False)
+  □□{Co}  |  □{Do} ≺ □{Dm}   (False, False)
+  □□{Co}  |  {Do} ∧ (□{Do} ≺ □{Dm})   (False, False)
+  ¬{Do}  |  □{Do} ≺ □{Dm}   (False, False)
+  ¬{Do}  |  {Do} ∧ (□{Do} ≺ □{Dm})   (False, False)
+  □¬{Do}  |  □{Do} ≺ □{Dm}   (False, False)
+  □¬{Do}  |  {Do} ∧ (□{Do} ≺ □{Dm})   (False, False)
+
+Not decided in time in some match, and failing none:
+  □{Co}  |  {Do} ∧ (□{Dm} ≺ □{Do})   CB: a theorem at (1, 0), DB: not decided, self: a theorem at (1, 0)
+  □□{Co}  |  {Do} ∧ (□{Dm} ≺ □{Do})   CB: a theorem at (1, 0), DB: not decided, self: a theorem at (1, 0)
+  ¬{Do}  |  □{Do} ≺ □{Dm}   CB: a theorem at (1, 1), DB: a theorem at (1, 0), self: not decided
+  ¬{Do}  |  {Do} ∧ (□{Do} ≺ □{Dm})   CB: a theorem at (1, 0), DB: a theorem at (1, 0), self: not decided
+  □¬{Do}  |  {Do} ∧ (□{Dm} ≺ □{Do})   CB: a theorem at (1, 0), DB: not decided, self: a theorem at (1, 0)

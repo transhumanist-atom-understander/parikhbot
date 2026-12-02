@@ -136,20 +136,24 @@ def chains(bot, match, height=6, low=1):
 
 def refuted(d, bot, match, outcome, level=LEVELS[-1], height=6, low=1):
     """A chain of `chains` in which the outcome's claim at `level` fails, so that it is not a
-    theorem at that level or a stronger one: `None` if there is none. The level needs a chain
-    of height k + n or more."""
+    theorem at that level or a stronger one: `None` if there is none, or none that is checked
+    in time. The level needs a chain of height k + n or more."""
     sentence = claim(matches(bot)[match], outcome, *level)
     for model in chains(bot, match, height, low):
-        if not d.satisfied(sentence, model):
-            return model
+        try:
+            if not d.satisfied(sentence, model):
+                return model
+        except TimeoutError:
+            pass
     return None
 
 
 def verdict(d, bot, match, wanted, levels=LEVELS):
     """Whether the outcome named `wanted` is what the match comes to, and why: `(True, level)`
-    if it is a theorem at a level; `(False, model)` if a chain is a countermodel at the
-    weakest level; `(False, 'open')` if the tableau at the weakest level is open; and
-    `(None, None)` if neither is found in time."""
+    if it is a theorem, at the strongest level it is seen to be one; `(False, model)` if a chain is a countermodel at the
+    weakest level; `(False, 'open')` if the tableau at the weakest level is open;
+    `(False, 'not')` if the outcome's negation is a theorem at a level, which the premises,
+    being true, then rule the outcome out by; and `(None, None)` if none is found in time."""
     outcome = outcomes(match)[wanted]
     model = refuted(d, bot, match, outcome, levels[-1], low=0)
     if model:
@@ -158,12 +162,32 @@ def verdict(d, bot, match, wanted, levels=LEVELS):
     for level in reversed(levels):
         try:
             if d.closed(claim(premises, outcome, *level, prune=True)):
-                return True, level
+                return True, strongest(d, premises, outcome, levels, level)
             if level == levels[-1]:
                 return False, 'open'
         except TimeoutError:
             pass
+    for level in reversed(levels):
+        try:
+            if d.closed(claim(premises, f'¬({outcome})', *level, prune=True)):
+                return False, 'not'
+        except TimeoutError:
+            pass
     return None, None
+
+
+def strongest(d, premises, outcome, levels, level):
+    """The first of `levels` at which the outcome is seen to be a theorem, given that it is
+    one at `level`."""
+    for strong in levels:
+        if strong == level:
+            break
+        try:
+            if d.closed(claim(premises, outcome, *strong, prune=True)):
+                return strong
+        except TimeoutError:
+            pass
+    return level
 
 
 def everyone(bot, match, act, height=6):
