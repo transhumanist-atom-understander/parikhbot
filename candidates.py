@@ -51,6 +51,20 @@ WEAK = Bot('□Y', '□¬Y ≼ □¬X')
 LATE = Bot('□Y', '□¬Y ≺ □□¬X')
 
 WORLDS = 6
+
+# For the lemmas: "I should defect" as in the candidate, "I should cooperate" a sentence letter.
+DEF_X = '⊡(X ↔ □p ≺ □(□¬Y ≺ □¬X))'
+DEF_Y = '⊡(Y ↔ □q ≺ □(□¬X ≺ □¬Y))'
+LEMMA_1 = '(□p ∧ □q → □X ∧ □Y)'
+LEMMA_2 = '(□p ∧ □Y → □X) ∧ (□q ∧ □X → □Y)'
+LOEB = '(□□X ∧ □□Y → □X ∧ □Y)'
+
+HALF = Bot('□Y', '□□¬Y ≺ □□¬X')
+def branch(me, you):
+    '''Two worlds where `you` cooperate and `me` doesn't, having found "I should defect".'''
+    return f'{{ letters := ["{you}"], sees := [{{ letters := ["{you}"] }}], ' \
+           f'order := [["□□¬{you}"], ["□□¬{me}", "□(□□¬{you} ≺ □□¬{me})"]] }}'
+FORK = f'{{ sees := [{{ sees := [{{ sees := [{branch("X", "Y")}, {branch("Y", "X")}] }}] }}] }}'
 LATE_ORDER = '[["□¬X", "□¬Y"], ["□□¬X", "□□¬Y"]]'
 
 with Decider(os.environ['DECIDE_PROVABILITY'], timeout=60) as d:
@@ -206,6 +220,69 @@ The model is the same worlds, with that order at the top one, `{chain(WORLDS, LA
 
 {refutation(d, f'({LATE.me} ∧ {LATE.copy}) → □□□□{LATE.finds_c}', chain(WORLDS, LATE_ORDER))}
 
+## The pairs the search left undecided
+
+The search below left five pairs undecided against a copy, with tableaux that didn't finish.
+
+### Four find $C$, by lemmas
+
+These have "I should defect" as in the candidate, and "I should cooperate" as $\Box \Box Y \prec \Box \bot$, $\Box \Box Y \preccurlyeq \Box \bot$, $\Box \Box Y \prec \Box X$ or $\Box \Box Y \preccurlyeq \Box X$.
+
+The lemmas are about that "I should defect" alone.
+"I should cooperate" is a sentence letter in them, $p$ for mine and $q$ for my opponent's, so they hold with anything in its place.
+Their premises are the definitions, and each conclusion is taken twice like a premise, once bare, once boxed, to be a premise in turn.
+
+Lemma 1: if both "I should cooperate" statements are provable, both cooperations are.
+
+{decision(d, f'({DEF_X} ∧ {DEF_Y}) → ⊡{LEMMA_1}')}
+
+Lemma 2: if mine is provable, and my opponent's cooperation is, so is mine.
+
+{decision(d, f'{DEF_X} → ⊡(□p ∧ □Y → □X)')}
+
+{decision(d, f'{DEF_Y} → ⊡(□q ∧ □X → □Y)')}
+
+With $\Box \bot$, "I should cooperate" is provable when $\Box \Box Y$ holds:
+
+{decision(d, '□□Y → □(□□Y ≺ □⊥)')}
+
+{decision(d, '□□Y → □(□□Y ≼ □⊥)')}
+
+So with lemma 1, $\Box \Box X \land \Box \Box Y \to \Box X \land \Box Y$ at every world, and that's the premise of Löb's theorem:
+
+{decision(d, f'⊡({LEMMA_1} ∧ (□□Y → □p) ∧ (□□X → □q)) → □X ∧ □Y')}
+
+With $\Box X$, "I should cooperate" is provable when $\Box \Box Y$ holds and $\Box X$ doesn't:
+
+{decision(d, '□□Y ∧ ¬□X → □(□□Y ≺ □X)')}
+
+{decision(d, '□□Y ∧ ¬□X → □(□□Y ≼ □X)')}
+
+Where $\Box \Box X \land \Box \Box Y$: if neither $\Box X$ nor $\Box Y$, both "I should cooperate" statements are provable, and lemma 1 gives both; if one of them, lemma 2 gives the other.
+In one piece this tableau is too large again, so in two. The premise of Löb's theorem at every world:
+
+{decision(d, f'⊡({LEMMA_1} ∧ {LEMMA_2} ∧ (□□Y ∧ ¬□X → □p) ∧ (□□X ∧ ¬□Y → □q)) → ⊡{LOEB}')}
+
+And Löb's theorem:
+
+{decision(d, f'⊡{LOEB} → □X ∧ □Y')}
+
+### One doesn't, by a model
+
+"I should cooperate" as $\Box Y$, and "I should defect" as $\Box \Box \lnot Y \prec \Box \Box \lnot X$.
+The model is a fork.
+Down one branch my opponent cooperates and I find "I should defect", and down the other it's the other way around.
+Above the fork nobody finds anything.
+`{FORK}`
+
+{refutation(d, f'({HALF.me} ∧ {HALF.copy}) → □{HALF.finds_c}', FORK)}
+
+{refutation(d, f'({HALF.me} ∧ {HALF.copy}) → □□{HALF.finds_c}', FORK)}
+
+{refutation(d, f'({HALF.me} ∧ {HALF.copy}) → □□□{HALF.finds_c}', FORK)}
+
+More worlds above the fork do the same for more boxes.
+
 ## The search
 
 The candidate was found by hand, from why the obvious statements fail. This is a search for others.
@@ -218,11 +295,14 @@ That's 25,440 pairs.
 
 - 111 are refuted by a model written by hand, {WORLDS + 1} worlds one below the other where nobody ever cooperates, with some order of $\Box \lnot X$, $\Box \lnot Y$, $\Box \Box \lnot X$, $\Box \Box \lnot Y$ at the top one. That includes every pair where "I should defect" is $\lnot Y$.
 - 2 find $C$: the candidate, and the one with three boxes.
-- 4 are undecided, because the tableau didn't finish in 10 minutes: "I should defect" as in the candidate, and "I should cooperate" as $\Box \Box Y \prec \Box X$, $\Box \Box Y \preccurlyeq \Box X$, $\Box \Box Y \prec \Box \bot$ or $\Box \Box Y \preccurlyeq \Box \bot$.
+- 4 are left undecided, because the tableau didn't finish in 10 minutes, and find $C$ by the lemmas above.
+
+So 6 of the 117 find $C$ against a copy, and 111 don't.
 
 `search/wide.py` allows up to three boxes on every conclusion, and drops a pair first if the model where nobody cooperates and everything is proved together refutes it against a copy.
 16 pairs pass, in `search/hits_wide.txt`, though with a timeout of a second for each tableau, so it may have missed some.
-Against a copy, in `search/selfplay_wide.txt`: 3 find $C$ (the same 2, and the one with a box on both defections), 8 are refuted by a model, and 5 are undecided (the same 4, and $\Box Y$ with $\Box \Box \lnot Y \prec \Box \Box \lnot X$).
+Against a copy, in `search/selfplay_wide.txt`: 3 find $C$ (the same 2, and the one with a box on both defections), 8 are refuted by a model, and 5 are left undecided: the same 4, and the one that the fork above refutes.
+So 7 of the 16 find $C$ against a copy, and 9 don't.
 
 Every pair that works has "I should defect" of the form $\Box A \prec \Box A'$, where $A'$ is $A$ with $X$ and $Y$ traded: two copies can't both find it.
 ''')

@@ -149,6 +149,69 @@ The model is the same worlds, with that order at the top one, `{ sees := [{ sees
 
 $$\mathrm{R}^- \nvdash (((X \leftrightarrow (\Box \Box Y \prec \Box (\Box \lnot Y \prec \Box \Box \lnot X))) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box (\Box \lnot Y \prec \Box \Box \lnot X)))) \land ((Y \leftrightarrow (\Box \Box X \prec \Box (\Box \lnot X \prec \Box \Box \lnot Y))) \land \Box (Y \leftrightarrow (\Box \Box X \prec \Box (\Box \lnot X \prec \Box \Box \lnot Y))))) \to \Box \Box \Box \Box (\Box \Box Y \prec \Box (\Box \lnot Y \prec \Box \Box \lnot X))$$
 
+## The pairs the search left undecided
+
+The search below left five pairs undecided against a copy, with tableaux that didn't finish.
+
+### Four find $C$, by lemmas
+
+These have "I should defect" as in the candidate, and "I should cooperate" as $\Box \Box Y \prec \Box \bot$, $\Box \Box Y \preccurlyeq \Box \bot$, $\Box \Box Y \prec \Box X$ or $\Box \Box Y \preccurlyeq \Box X$.
+
+The lemmas are about that "I should defect" alone.
+"I should cooperate" is a sentence letter in them, $p$ for mine and $q$ for my opponent's, so they hold with anything in its place.
+Their premises are the definitions, and each conclusion is taken twice like a premise, once bare, once boxed, to be a premise in turn.
+
+Lemma 1: if both "I should cooperate" statements are provable, both cooperations are.
+
+$$\mathrm{R}^- \vdash (((X \leftrightarrow (\Box p \prec \Box (\Box \lnot Y \prec \Box \lnot X))) \land \Box (X \leftrightarrow (\Box p \prec \Box (\Box \lnot Y \prec \Box \lnot X)))) \land ((Y \leftrightarrow (\Box q \prec \Box (\Box \lnot X \prec \Box \lnot Y))) \land \Box (Y \leftrightarrow (\Box q \prec \Box (\Box \lnot X \prec \Box \lnot Y))))) \to (((\Box p \land \Box q) \to (\Box X \land \Box Y)) \land \Box ((\Box p \land \Box q) \to (\Box X \land \Box Y)))$$
+
+Lemma 2: if mine is provable, and my opponent's cooperation is, so is mine.
+
+$$\mathrm{R}^- \vdash ((X \leftrightarrow (\Box p \prec \Box (\Box \lnot Y \prec \Box \lnot X))) \land \Box (X \leftrightarrow (\Box p \prec \Box (\Box \lnot Y \prec \Box \lnot X)))) \to (((\Box p \land \Box Y) \to \Box X) \land \Box ((\Box p \land \Box Y) \to \Box X))$$
+
+$$\mathrm{R}^- \vdash ((Y \leftrightarrow (\Box q \prec \Box (\Box \lnot X \prec \Box \lnot Y))) \land \Box (Y \leftrightarrow (\Box q \prec \Box (\Box \lnot X \prec \Box \lnot Y)))) \to (((\Box q \land \Box X) \to \Box Y) \land \Box ((\Box q \land \Box X) \to \Box Y))$$
+
+With $\Box \bot$, "I should cooperate" is provable when $\Box \Box Y$ holds:
+
+$$\mathrm{R}^- \vdash \Box \Box Y \to \Box (\Box \Box Y \prec \Box \bot)$$
+
+$$\mathrm{R}^- \vdash \Box \Box Y \to \Box (\Box \Box Y \preccurlyeq \Box \bot)$$
+
+So with lemma 1, $\Box \Box X \land \Box \Box Y \to \Box X \land \Box Y$ at every world, and that's the premise of Löb's theorem:
+
+$$\mathrm{GL} \vdash ((((\Box p \land \Box q) \to (\Box X \land \Box Y)) \land ((\Box \Box Y \to \Box p) \land (\Box \Box X \to \Box q))) \land \Box (((\Box p \land \Box q) \to (\Box X \land \Box Y)) \land ((\Box \Box Y \to \Box p) \land (\Box \Box X \to \Box q)))) \to (\Box X \land \Box Y)$$
+
+With $\Box X$, "I should cooperate" is provable when $\Box \Box Y$ holds and $\Box X$ doesn't:
+
+$$\mathrm{R}^- \vdash (\Box \Box Y \land \lnot \Box X) \to \Box (\Box \Box Y \prec \Box X)$$
+
+$$\mathrm{R}^- \vdash (\Box \Box Y \land \lnot \Box X) \to \Box (\Box \Box Y \preccurlyeq \Box X)$$
+
+Where $\Box \Box X \land \Box \Box Y$: if neither $\Box X$ nor $\Box Y$, both "I should cooperate" statements are provable, and lemma 1 gives both; if one of them, lemma 2 gives the other.
+In one piece this tableau is too large again, so in two. The premise of Löb's theorem at every world:
+
+$$\mathrm{GL} \vdash ((((\Box p \land \Box q) \to (\Box X \land \Box Y)) \land (((\Box p \land \Box Y) \to \Box X) \land (((\Box q \land \Box X) \to \Box Y) \land (((\Box \Box Y \land \lnot \Box X) \to \Box p) \land ((\Box \Box X \land \lnot \Box Y) \to \Box q))))) \land \Box (((\Box p \land \Box q) \to (\Box X \land \Box Y)) \land (((\Box p \land \Box Y) \to \Box X) \land (((\Box q \land \Box X) \to \Box Y) \land (((\Box \Box Y \land \lnot \Box X) \to \Box p) \land ((\Box \Box X \land \lnot \Box Y) \to \Box q)))))) \to (((\Box \Box X \land \Box \Box Y) \to (\Box X \land \Box Y)) \land \Box ((\Box \Box X \land \Box \Box Y) \to (\Box X \land \Box Y)))$$
+
+And Löb's theorem:
+
+$$\mathrm{GL} \vdash (((\Box \Box X \land \Box \Box Y) \to (\Box X \land \Box Y)) \land \Box ((\Box \Box X \land \Box \Box Y) \to (\Box X \land \Box Y))) \to (\Box X \land \Box Y)$$
+
+### One doesn't, by a model
+
+"I should cooperate" as $\Box Y$, and "I should defect" as $\Box \Box \lnot Y \prec \Box \Box \lnot X$.
+The model is a fork.
+Down one branch my opponent cooperates and I find "I should defect", and down the other it's the other way around.
+Above the fork nobody finds anything.
+`{ sees := [{ sees := [{ sees := [{ letters := ["Y"], sees := [{ letters := ["Y"] }], order := [["□□¬Y"], ["□□¬X", "□(□□¬Y ≺ □□¬X)"]] }, { letters := ["X"], sees := [{ letters := ["X"] }], order := [["□□¬X"], ["□□¬Y", "□(□□¬X ≺ □□¬Y)"]] }] }] }] }`
+
+$$\mathrm{R}^- \nvdash (((X \leftrightarrow (\Box \Box Y \prec \Box (\Box \Box \lnot Y \prec \Box \Box \lnot X))) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box (\Box \Box \lnot Y \prec \Box \Box \lnot X)))) \land ((Y \leftrightarrow (\Box \Box X \prec \Box (\Box \Box \lnot X \prec \Box \Box \lnot Y))) \land \Box (Y \leftrightarrow (\Box \Box X \prec \Box (\Box \Box \lnot X \prec \Box \Box \lnot Y))))) \to \Box (\Box \Box Y \prec \Box (\Box \Box \lnot Y \prec \Box \Box \lnot X))$$
+
+$$\mathrm{R}^- \nvdash (((X \leftrightarrow (\Box \Box Y \prec \Box (\Box \Box \lnot Y \prec \Box \Box \lnot X))) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box (\Box \Box \lnot Y \prec \Box \Box \lnot X)))) \land ((Y \leftrightarrow (\Box \Box X \prec \Box (\Box \Box \lnot X \prec \Box \Box \lnot Y))) \land \Box (Y \leftrightarrow (\Box \Box X \prec \Box (\Box \Box \lnot X \prec \Box \Box \lnot Y))))) \to \Box \Box (\Box \Box Y \prec \Box (\Box \Box \lnot Y \prec \Box \Box \lnot X))$$
+
+$$\mathrm{R}^- \nvdash (((X \leftrightarrow (\Box \Box Y \prec \Box (\Box \Box \lnot Y \prec \Box \Box \lnot X))) \land \Box (X \leftrightarrow (\Box \Box Y \prec \Box (\Box \Box \lnot Y \prec \Box \Box \lnot X)))) \land ((Y \leftrightarrow (\Box \Box X \prec \Box (\Box \Box \lnot X \prec \Box \Box \lnot Y))) \land \Box (Y \leftrightarrow (\Box \Box X \prec \Box (\Box \Box \lnot X \prec \Box \Box \lnot Y))))) \to \Box \Box \Box (\Box \Box Y \prec \Box (\Box \Box \lnot Y \prec \Box \Box \lnot X))$$
+
+More worlds above the fork do the same for more boxes.
+
 ## The search
 
 The candidate was found by hand, from why the obvious statements fail. This is a search for others.
@@ -161,11 +224,14 @@ That's 25,440 pairs.
 
 - 111 are refuted by a model written by hand, 7 worlds one below the other where nobody ever cooperates, with some order of $\Box \lnot X$, $\Box \lnot Y$, $\Box \Box \lnot X$, $\Box \Box \lnot Y$ at the top one. That includes every pair where "I should defect" is $\lnot Y$.
 - 2 find $C$: the candidate, and the one with three boxes.
-- 4 are undecided, because the tableau didn't finish in 10 minutes: "I should defect" as in the candidate, and "I should cooperate" as $\Box \Box Y \prec \Box X$, $\Box \Box Y \preccurlyeq \Box X$, $\Box \Box Y \prec \Box \bot$ or $\Box \Box Y \preccurlyeq \Box \bot$.
+- 4 are left undecided, because the tableau didn't finish in 10 minutes, and find $C$ by the lemmas above.
+
+So 6 of the 117 find $C$ against a copy, and 111 don't.
 
 `search/wide.py` allows up to three boxes on every conclusion, and drops a pair first if the model where nobody cooperates and everything is proved together refutes it against a copy.
 16 pairs pass, in `search/hits_wide.txt`, though with a timeout of a second for each tableau, so it may have missed some.
-Against a copy, in `search/selfplay_wide.txt`: 3 find $C$ (the same 2, and the one with a box on both defections), 8 are refuted by a model, and 5 are undecided (the same 4, and $\Box Y$ with $\Box \Box \lnot Y \prec \Box \Box \lnot X$).
+Against a copy, in `search/selfplay_wide.txt`: 3 find $C$ (the same 2, and the one with a box on both defections), 8 are refuted by a model, and 5 are left undecided: the same 4, and the one that the fork above refutes.
+So 7 of the 16 find $C$ against a copy, and 9 don't.
 
 Every pair that works has "I should defect" of the form $\Box A \prec \Box A'$, where $A'$ is $A$ with $X$ and $Y$ traded: two copies can't both find it.
 
